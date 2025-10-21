@@ -1,0 +1,145 @@
+@use './variaveis' as *;
+
+/* CONTAINER PRINCIPAL */
+.conteiner {
+  background: linear-gradient(135deg, rgba(26, 8, 37, 0.95), rgba(43, 0, 74, 0.9));
+  backdrop-filter: blur(12px);
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  color: #f0e6ff; // texto off-white lilás
+  max-width: 1200px;
+  margin: 2rem auto 7rem auto;
+  overflow-y: auto;
+  max-height: 80vh;
+
+  border: 2px solid rgba(178, 135, 11, 0.25); // dourado queimado suave
+  box-shadow:
+    0 0 20px rgba(106, 27, 154, 0.4),
+    0 0 30px rgba(178, 135, 11, 0.2),
+    0 4px 20px rgba(0, 0, 0, 0.5);
+
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #8c6e1a, #b2870b);
+    opacity: 0.08;
+    filter: blur(20px);
+    z-index: 0;
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: #b2870b transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b2870b, #8c6e1a);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(178, 135, 11, 0.4);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* TÍTULO */
+.conteiner h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.4rem;
+  font-family: 'Cinzel', serif;
+  color: #c49c45; // dourado médio elegante
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px rgba(178, 135, 11, 0.6),
+    0 0 15px rgba(123, 44, 191, 0.3);
+}
+
+/* GRID DE MISSÕES */
+.missoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* CARD */
+.missao-card {
+  background: linear-gradient(135deg, #1a0033, #2b004a);
+  color: #f0e6ff;
+  border: 2px solid rgba(178, 135, 11, 0.25);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+  padding: 1.8rem;
+  min-height: 230px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  background-blend-mode: overlay;
+
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent, rgba(178, 135, 11, 0.15), transparent);
+    transform: skewX(-20deg);
+    transition: opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+    border: 2px solid #c3a73a;
+    box-shadow:
+      0 0 20px rgba(178, 135, 11, 0.4),
+      0 6px 24px rgba(106, 27, 154, 0.5);
+  }
+}
+
+/* TEXTO DO CARD */
+.missao-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #c3a73a; // dourado médio elegante
+  text-shadow:
+    0 0 5px rgba(178, 135, 11, 0.3),
+    0 0 10px rgba(123, 44, 191, 0.2);
+}
+
+.missao-card p {
+  line-height: 1.7;
+  color: #f0e6ff;
+}
+
+.missao-card .conteudo {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #b2870b; /* dourado queimado suave */
+  text-shadow:
+    0 0 4px rgba(178, 135, 11, 0.2),
+    0 0 6px rgba(157, 78, 221, 0.2);
+}

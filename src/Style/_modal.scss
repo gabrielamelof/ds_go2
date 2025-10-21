@@ -1,0 +1,110 @@
+@use './variaveis' as *;
+
+dialog.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-height: 80%;
+  background: linear-gradient(135deg, #1a0825, #2b004a); // fundo roxo profundo e mágico
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+
+  border: 3px solid #d4af37; 
+  box-shadow: 
+    0 0 25px rgba(212, 175, 55, 0.6), 
+    0 0 40px rgba(138, 43, 226, 0.4), 
+    0 8px 30px rgba(0, 0, 0, 0.7); 
+
+  z-index: 1000;
+
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #1a0825, #2b004a); // seu gradiente dourado
+    opacity: 0.2;
+    filter: blur(20px);
+    z-index: -1;
+  }
+
+  .titulo {
+    margin-bottom: 1.5rem;
+    color: #c49c45;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 
+      0 0 10px #b9820b,
+      0 0 20px rgba(255, 215, 0, 0.6);
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    color: #e8d9ff;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-shadow: 0 0 8px rgba(186, 85, 211, 0.4);
+  }
+
+  .caixaTexto {
+    width: 80%;
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    border: 2px solid #b9820b;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 15px #ede203;
+      border-color: #ede203;
+    }
+  }
+
+  .modal-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    button {
+      color:white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+      }
+    }
+  }
+
+  .resultado {
+    margin-top: 1.5rem;
+    color: #ede203;
+    font-size: 1.3rem;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.7);
+  }
+
+  img {
+    margin-top: 1rem;
+    width: 120px;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8))
+            drop-shadow(0 0 6px rgba(147, 112, 219, 0.6));
+  }
+}
