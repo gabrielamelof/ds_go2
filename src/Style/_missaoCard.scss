@@ -1,24 +1,26 @@
 @use './variaveis' as *;
 
-/* CONTAINER PRINCIPAL */
 .conteiner {
   background: linear-gradient(135deg, rgba(26, 8, 37, 0.95), rgba(43, 0, 74, 0.9));
   backdrop-filter: blur(12px);
   padding: 3rem 2rem;
   border-radius: 24px;
-  color: #f0e6ff; // texto off-white lilás
+  color: #f0e6ff;
   max-width: 1200px;
   margin: 2rem auto 7rem auto;
   overflow-y: auto;
   max-height: 80vh;
 
-  border: 2px solid rgba(178, 135, 11, 0.25); // dourado queimado suave
+  border: 2px solid rgba(178, 135, 11, 0.25);
   box-shadow:
     0 0 20px rgba(106, 27, 154, 0.4),
     0 0 30px rgba(178, 135, 11, 0.2),
     0 4px 20px rgba(0, 0, 0, 0.5);
 
   position: relative;
+  ul{
+    list-style: none;
+  }
   &::before {
     content: "";
     position: absolute;
@@ -30,6 +32,7 @@
     z-index: 0;
   }
 
+  // Estilo da scrollbar que fica no canto direito do card
   scrollbar-width: thin;
   scrollbar-color: #b2870b transparent;
 
@@ -53,13 +56,14 @@
   }
 }
 
-/* TÍTULO */
+
+
 .conteiner h2 {
   text-align: center;
   margin-bottom: 2rem;
   font-size: 2.4rem;
   font-family: 'Cinzel', serif;
-  color: #c49c45; // dourado médio elegante
+  color: #c49c45;
   letter-spacing: 1px;
   text-transform: uppercase;
   text-shadow:
@@ -67,14 +71,16 @@
     0 0 15px rgba(123, 44, 191, 0.3);
 }
 
-/* GRID DE MISSÕES */
+
+
 .missoes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
-/* CARD */
+
+
 .missao-card {
   background: linear-gradient(135deg, #1a0033, #2b004a);
   color: #f0e6ff;
@@ -91,8 +97,8 @@
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
   background-blend-mode: overlay;
-
   position: relative;
+
   &::after {
     content: "";
     position: absolute;
@@ -119,11 +125,12 @@
   }
 }
 
-/* TEXTO DO CARD */
+
+
 .missao-card h3 {
   font-size: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #c3a73a; // dourado médio elegante
+  color: #c3a73a;
   text-shadow:
     0 0 5px rgba(178, 135, 11, 0.3),
     0 0 10px rgba(123, 44, 191, 0.2);
@@ -134,12 +141,92 @@
   color: #f0e6ff;
 }
 
+.botao-missao{
+  color: #f0e6ff;
+}
+
 .missao-card .conteudo {
   font-weight: bold;
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
-  color: #b2870b; /* dourado queimado suave */
+  color: #b2870b;
   text-shadow:
     0 0 4px rgba(178, 135, 11, 0.2),
     0 0 6px rgba(157, 78, 221, 0.2);
+}
+
+// Responsividade para celular e para tablet
+
+@media (max-width: 1024px) {
+  .conteiner {
+    padding: 2.5rem 1.5rem;
+    margin-bottom: 6rem;
+  }
+
+  .conteiner h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .conteiner {
+    padding: 2rem 1.2rem;
+    margin: 1.5rem auto 6rem auto;
+  }
+
+  .conteiner h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .missoes-grid {
+    gap: 1.5rem;
+  }
+
+  .missao-card {
+    padding: 1.2rem;
+    font-size: 16px;
+    min-height: 200px;
+  }
+
+  .missao-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .missao-card .conteudo {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .conteiner {
+    padding: 1.5rem 1rem;
+    margin: 1rem auto 5rem auto;
+  }
+
+  .conteiner h2 {
+    font-size: 1.7rem;
+  }
+
+  .missoes-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .missao-card {
+    padding: 1rem;
+    font-size: 15px;
+  }
+
+  .missao-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .missao-card .conteudo {
+    font-size: 0.9rem;
+  }
+
+  .missao-card p {
+    line-height: 1.5;
+  }
 }

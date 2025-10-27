@@ -1,47 +1,58 @@
 @use './variaveis' as *;
-.inicial {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    gap: 20px;
 
+.inicial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 20px;
+  padding: 1rem;
+  text-align: center;
+
+  .logo {
+    height: 80%;
+    max-width: 600px;
+    width: 90%;
+    object-fit: contain;
+  }
+
+  .entrar {
+    background: $botao-amarelo1;
+    color: #fff;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: $sombrasBox;
+    transition: transform 0.2s, background 0.3s;
+    justify-content: center;
+
+    &:hover {
+      transform: scale(1.05);
+      background: $botao-amarelo;
+      color: #04010f;
+    }
+
+    &:focus {
+      outline: 3px solid #ffd700;
+      outline-offset: 3px;
+    }
+  }
+
+ 
+  @media (max-width: 768px) { //para tablets
+    gap: 15px;
     .logo {
-        height: 80%;
+      height: auto;
+      max-width: 400px;
     }
 
     .entrar {
-        background: $botao-azul;
-        color: #fff;
-        padding: 15px 40px;
-        border: none;
-        border-radius: 30px;
-        font-size: 1.2rem;
-        font-weight: bold;
-        cursor: pointer;
-        box-shadow: $sombrasBox;
-        transition: transform 0.2s, background 0.3s;
-        justify-content: center;
-
-        &:hover {
-            transform: scale(1.05);
-            background: $botao-amarelo;
-            color: #04010f;
-        }
-
-        &:focus {
-            outline: 3px solid #ffd700;
-            outline-offset: 3px;
-        }
-    
-
-    
-
-}
-@media (max-width: 768px) {
-    h1 {
-      font-size: 2rem; // título menor em tablet
+      padding: 12px 32px;
+      font-size: 1rem;
     }
 
     p {
@@ -49,5 +60,20 @@
     }
   }
 
+  
+  @media (max-width: 480px) { //responsividade para celulares
+    gap: 12px;
+    .logo {
+      max-width: 300px;
+    }
 
+    .entrar {
+      padding: 10px 28px;
+      font-size: 0.9rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
 }

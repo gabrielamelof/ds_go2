@@ -5,8 +5,8 @@ $sombrasBox: 0 4px 10px rgba(0, 0, 0, 0.3);
 $destaque-rosa: #ff3d7f transparent;
 $gradiente-rosa: linear-gradient(135deg, #2f1048, #e4018d);
 $foco: #4c0f32;
-$botao-azul: #d4af37;
-$botao-amarelo: linear-gradient(135deg, #d4af37, #6a1b9a); // dourado pro roxo real
+$botao-amarelo1: #d4af37c5;
+$botao-amarelo: linear-gradient(135deg, #d4af37, #6a1b9a); 
 $box-fundo: rgba(0, 0, 0, 0.8);
 $borda: 1px solid $fundo;
 
@@ -54,7 +54,7 @@ button:focus {
 
 button[disabled],
 .btn-disabled { 
-  color: #0e0404;
+  color: #f0ebeb;
   cursor: not-allowed;
   opacity: 0.8;
   background-color: #f3f1f2;

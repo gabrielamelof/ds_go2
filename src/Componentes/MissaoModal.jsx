@@ -7,6 +7,7 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
   const [resultado, setResultado] = useState(null);
   const [status, setStatus] = useState(null);
 
+  // faz a validação da resposta
   const verificarResposta = () => {
     if (!resposta.trim()) {
       alert("Por favor, digite uma resposta antes de enviar!");
@@ -20,7 +21,6 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
       setResultado("Resposta correta! Parabéns!");
       setStatus("sucesso");
 
-      // ✅ chama a função de concluir após 1s (tempo para mostrar feedback)
       setTimeout(() => {
         onConcluir(missao.id);
       }, 1000);
@@ -31,38 +31,51 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
   };
 
   return (
-    <dialog 
-      open 
+    <dialog
+      open
       className="modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby="titulo-missao"
-      aria-describedby="descricao-missao">
-      <h2 className="titulo" id="titulo-missao">
-        {missao.titulo}
-      </h2>
-      <p id="descricao-missao">{missao.descricao}</p>
+      aria-describedby="descricao-missao"
+    >
+      <header>
+        <h2 className="titulo" id="titulo-missao">
+          {missao.titulo}
+        </h2>
+        <p id="descricao-missao">{missao.descricao}</p>
+      </header>
 
-      <label htmlFor="resposta" className="sr-only">
-        Digite sua resposta
-      </label>
-      <input
-        className="caixaTexto"
-        id="resposta"
-        type="text"
-        placeholder="Digite sua resposta..."
-        value={resposta}
-        onChange={(e) => setResposta(e.target.value)}
-        required
-      />
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          verificarResposta();
+        }}
+      >
+        <label htmlFor="resposta" className="sr-only">
+          Digite sua resposta
+        </label>
+        <input
+          className="caixaTexto"
+          id="resposta"
+          type="text"
+          placeholder="Digite sua resposta..."
+          value={resposta}
+          onChange={(e) => setResposta(e.target.value)}
+          required
+          aria-required="true"
+        />
 
-      <section className="modal-botoes">
-        <button onClick={verificarResposta}>Enviar</button>
-        <button onClick={onClose}>Fechar</button>
-      </section>
+        <section className="modal-botoes">
+          <button type="submit">Enviar</button>
+          <button type="button" onClick={onClose}>
+            Fechar
+          </button>
+        </section>
+      </form>
 
       {resultado && (
-        <div className="resultado">
+        <aside className="resultado" role="status" aria-live="polite">
           <p>{resultado}</p>
           {status === "sucesso" && (
             <img
@@ -78,7 +91,7 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
               width="100"
             />
           )}
-        </div>
+        </aside>
       )}
     </dialog>
   );

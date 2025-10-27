@@ -2,31 +2,30 @@
 
 dialog.modal {
   position: fixed;
+  bottom: 40px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 50%;
   max-height: 80%;
-  background: linear-gradient(135deg, #1a0825, #2b004a); // fundo roxo profundo e mágico
+  background: linear-gradient(135deg, #1a0825, #2b004a);
   border-radius: 20px;
   padding: 2rem;
   text-align: center;
-
-  border: 3px solid #d4af37; 
-  box-shadow: 
-    0 0 25px rgba(212, 175, 55, 0.6), 
-    0 0 40px rgba(138, 43, 226, 0.4), 
-    0 8px 30px rgba(0, 0, 0, 0.7); 
-
+  border: 3px solid #d4af37;
+  box-shadow:
+    0 0 25px rgba(212, 175, 55, 0.6),
+    0 0 40px rgba(138, 43, 226, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.7);
   z-index: 1000;
-
+  overflow-y: auto; 
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(135deg, #1a0825, #2b004a); // seu gradiente dourado
+    background: linear-gradient(135deg, #1a0825, #2b004a);
     opacity: 0.2;
     filter: blur(20px);
     z-index: -1;
@@ -38,7 +37,7 @@ dialog.modal {
     font-size: 1.8rem;
     font-weight: 700;
     text-transform: uppercase;
-    text-shadow: 
+    text-shadow:
       0 0 10px #b9820b,
       0 0 20px rgba(255, 215, 0, 0.6);
   }
@@ -72,11 +71,13 @@ dialog.modal {
   .modal-botoes {
     display: flex;
     justify-content: center;
+    color: #fff;
+    flex-wrap: wrap; 
     gap: 1rem;
     margin-top: 1rem;
 
     button {
-      color:white;
+      color: white;
       font-weight: bold;
       border: none;
       border-radius: 8px;
@@ -105,6 +106,70 @@ dialog.modal {
     margin-top: 1rem;
     width: 120px;
     filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8))
-            drop-shadow(0 0 6px rgba(147, 112, 219, 0.6));
+      drop-shadow(0 0 6px rgba(147, 112, 219, 0.6));
+  }
+
+
+  @media (max-width: 768px) {
+    width: 70%;
+    padding: 1.5rem;
+    bottom: 40px;
+
+    .titulo {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .caixaTexto {
+      width: 90%;
+      font-size: 1rem;
+    }
+
+    img {
+      width: 100px;
+    }
+  }
+
+
+  @media (max-width: 480px) {
+    width: 90%;
+    padding: 1rem;
+    border-radius: 15px;
+
+    .titulo {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .caixaTexto {
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    .modal-botoes {
+      flex-direction: column;
+      gap: 0.8rem;
+
+      button {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    img {
+      width: 80px;
+    }
+
+    .resultado {
+      font-size: 1.1rem;
+    }
   }
 }
