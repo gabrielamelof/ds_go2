@@ -18,12 +18,17 @@ export function Menu() {
           </Link>
         </li>
 
-        <li>
-          <figure>
-            <img src={bau} alt="Ícone de inventário" />
-            <figcaption>Inventário</figcaption>
-          </figure>
-        </li>
+        
+          <li>
+            <Link to="inventario">
+              <figure>
+                <img src={bau} alt="Ícone de inventário" />
+                <figcaption>Inventário</figcaption>
+              </figure>
+            </Link>
+          </li>
+        
+        
 
         <li>
           <figure>

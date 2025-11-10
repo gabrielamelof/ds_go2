@@ -1,53 +1,79 @@
 @use './variaveis' as *;
+
 .inventario {
   padding: 2rem;
   text-align: center;
-  color: #fff;
+  color: #f0e6ff;
   min-height: 100vh;
+  background: linear-gradient(135deg, #15002c, #2b004a); 
+  box-shadow: 0 0 25px rgba(106, 27, 154, 0.5),
+              0 8px 30px rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  margin: 2rem auto;
+  max-width: 1200px;
 
   h2 {
     margin-bottom: 1.5rem;
-    font-size: 2rem;
+    font-size: 2.2rem;
+    font-family: 'Cinzel', serif;
+    color: #d4af37; 
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.6),
+                 0 0 20px rgba(123, 44, 191, 0.5);
   }
 
   .vazio {
     font-size: 1.2rem;
-    color: #ccc;
+    color: #f0e6ff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(123, 44, 191, 0.4);
+    display: inline-block;
   }
 
   /* Grid responsivo para exibir as figurinhas */
   .grid {
     display: grid;
-    gap: 1rem;
+    gap: 1.5rem;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     justify-items: center;
-    margin-top: 15px;
+    margin-top: 20px;
   }
 
   .figurinha {
-    background: $card;
-    border-radius: 12px;
+    background: linear-gradient(135deg, #1a0033, #2b004a);
+    border-radius: 16px;
     padding: 1rem;
-    box-shadow: 0 0 8px rgba(0,0,0,0.4);
-    transition: transform 0.2s;
+    box-shadow: 0 0 15px rgba(185, 130, 11, 0.4),
+                0 0 25px rgba(43, 0, 74, 0.6);
+    transition: all 0.3s ease;
     width: 100%;
     max-width: 150px;
-    color:$fundo;
+    border: 2px solid #d4af37;
+    color: #f0e6ff;
 
     &:hover {
-      transform: scale(1.05);
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.9),
+                  0 0 40px rgba(123, 44, 191, 0.7);
+      border-color: #f5d76e;
     }
 
     img {
       width: 100%;
       max-width: 100px;
       margin-bottom: 0.5rem;
+      border-radius: 12px;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
     }
 
     p {
       margin: 0;
       font-weight: bold;
       font-size: 1rem;
+      color: #d4af37;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
     }
   }
 }
@@ -55,18 +81,19 @@
 /* 🔹 Responsividade */
 @media (max-width: 768px) {
   .inventario {
-    padding: 1rem;
+    padding: 1.5rem;
 
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.8rem;
     }
 
     .grid {
-      gap: 0.5rem;
+      gap: 1rem;
     }
 
     .figurinha {
       padding: 0.8rem;
+      max-width: 130px;
     }
   }
 }
@@ -74,18 +101,19 @@
 @media (max-width: 480px) {
   .inventario {
     h2 {
-      font-size: 1.2rem;
+      font-size: 1.4rem;
     }
 
     .figurinha {
       max-width: 100px;
+      padding: 0.6rem;
 
       img {
         max-width: 80px;
       }
 
       p {
-        font-size: 0.9rem;
+        font-size: 0.85rem;
       }
     }
   }
