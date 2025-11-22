@@ -31,17 +31,22 @@ export function Menu() {
         
 
         <li>
-          <figure>
-            <img src={mapa} alt="Ícone de geolocalização" />
-            <figcaption>GeoLocalização</figcaption>
-          </figure>
+          
+            <figure>
+                <img src={mapa} alt="Ícone de geolocalização" />
+                <figcaption>GeoLocalização</figcaption>
+              </figure>
+            
         </li>
 
         <li>
-          <figure>
-            <img src={camera} alt="Ícone de câmera" />
-            <figcaption>Câmera</figcaption>
-          </figure>
+          <Link to="galeria">
+            <figure>
+              <img src={camera} alt="Ícone de câmera" />
+              <figcaption>Câmera</figcaption>
+            </figure>
+          </Link>
+          
         </li>
       </ul>
     </nav>
