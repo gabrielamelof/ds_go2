@@ -5,6 +5,7 @@ import { DSGo } from "../Paginas/DSGo";
 import { Missao} from "../Paginas/Missao";
 import { Inventario } from "../Paginas/Inventario";
 import { Galeria } from "../Paginas/Galeria";
+import  Geolocalizacao  from "../Paginas/Geolocalizacao";
 // import { GeolocalizacaoMapa } from "../Componentes/GeolocalizacaoMapa";
 
 export function Rotas() {
@@ -16,7 +17,7 @@ export function Rotas() {
                 <Route path="missao" element={<Missao />} /> 
                 <Route path="inventario" element={<Inventario/>} />
                 <Route path="galeria" element={<Galeria/>} />
-                {/* <Route path="camera" element={<GeolocalizacaoMapa/>} /> */}
+                <Route path="geolocalizacao" element={<Geolocalizacao/>} />
             </Route>   
         </Routes>
     );

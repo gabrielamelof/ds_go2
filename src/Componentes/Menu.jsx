@@ -32,10 +32,13 @@ export function Menu() {
 
         <li>
           
+          <Link to="geolocalizacao">
             <figure>
                 <img src={mapa} alt="Ícone de geolocalização" />
                 <figcaption>GeoLocalização</figcaption>
               </figure>
+          </Link>
+            
             
         </li>
 
